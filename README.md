@@ -105,14 +105,14 @@ The runtime sequence is:
 6. Copilot loads the HTML resource in a sandboxed iframe and displays the interactive dashboard.
 
 <p align="center">
-  <a href="./architecture/dashboard-skill-mcp-relationship.html">
-    <img src="./assets/screenshots/dashboard-skill-mcp-3d-architecture.png" alt="3D architecture showing the relationship between the dashboard skill, Dataverse, MCP tool, and embedded HTML output" width="1200">
+  <a href="./assets/screenshots/copilot-ux-mcp-runtime-flow.svg">
+    <img src="./assets/screenshots/copilot-ux-mcp-runtime-flow.png" alt="Copilot UX architecture showing complete request and response flows across Dataverse, Copilot Studio, the dashboard skill, MCP Apps, the Copilot host, and the user" width="1200">
   </a>
 </p>
-<p align="center"><sub>Copilot UX = the complete user journey. Dashboard skill = behavior contract. MCP app = supported rendering runtime.</sub></p>
+<p align="center"><sub>Numbered request and response paths show how Dataverse data returns to the agent, how MCP returns structured content and the UI resource, and how the Copilot host renders the final experience.</sub></p>
 
 > [!TIP]
-> Download [`dashboard-skill-mcp-relationship.html`](./architecture/dashboard-skill-mcp-relationship.html) and open it in a browser for the interactive 3D view. Select any component to inspect its responsibility.
+> Select the diagram to open the 2400 × 1500 scalable SVG source. You can download either the SVG for lossless reuse or the high-resolution PNG for presentations and articles.
 
 ### Embedded HTML requirements
 
