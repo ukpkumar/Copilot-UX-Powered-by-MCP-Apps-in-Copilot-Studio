@@ -10,17 +10,17 @@
       <stop offset="0" stop-color="#5327ce"/>
       <stop offset="1" stop-color="#1766ca"/>
     </linearGradient>
-    <marker id="arrReq" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
-      <path d="M0,0 L10,5 L0,10 z" fill="#b10f4b"/>
+    <marker id="arrReq" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,1 L11,6 L0,11 z" fill="#b10f4b"/>
     </marker>
-    <marker id="arrResp" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
-      <path d="M0,0 L10,5 L0,10 z" fill="#1e5cc8"/>
+    <marker id="arrResp" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,1 L11,6 L0,11 z" fill="#1e5cc8"/>
     </marker>
-    <marker id="arrData" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
-      <path d="M0,0 L10,5 L0,10 z" fill="#4d596e"/>
+    <marker id="arrData" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,1 L11,6 L0,11 z" fill="#4d596e"/>
     </marker>
-    <marker id="arrUi" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
-      <path d="M0,0 L10,5 L0,10 z" fill="#1b8c44"/>
+    <marker id="arrUi" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,1 L11,6 L0,11 z" fill="#1b8c44"/>
     </marker>
     <style>
       .h1 { font-family: "Segoe UI", Arial, sans-serif; font-size: 58px; font-weight: 700; fill: #fff; }
@@ -38,7 +38,7 @@
 
   <rect width="2400" height="1400" fill="url(#bg)"/>
   <rect x="0" y="0" width="2400" height="170" fill="url(#hdr)"/>
-  <text class="h1" x="80" y="88">Copilot UX architecture: clear ingestion + runtime response paths</text>
+  <text class="h1" x="80" y="88">Copilot UX architecture</text>
   <text class="h2" x="84" y="133">Includes Message Center ingestion into Dataverse and complete MCP request/response rendering sequence</text>
 
   <g transform="translate(1680 34)">
@@ -77,80 +77,72 @@
 
   <rect x="60" y="610" width="2280" height="700" rx="24" fill="#fff" stroke="#d7deec" stroke-width="3"/>
   <text class="laneT" x="95" y="660">B. Runtime Copilot UX request and response path</text>
-  <text class="laneS" x="95" y="694">Numbered directional flow shows query, Dataverse return, MCP payload response, and final rendered dashboard output.</text>
+  <text class="laneS" x="95" y="694">Numbered arrows show the order: request, Dataverse query and return, MCP payload, UI resource load, and the rendered result.</text>
 
-  <rect x="120" y="790" width="340" height="220" rx="20" fill="#fff6fa" stroke="#b10f4b" stroke-width="4"/>
-  <circle cx="160" cy="830" r="21" fill="#b10f4b"/><text class="step" x="160" y="830">1</text>
-  <text class="nodeT" x="194" y="837">User request</text>
-  <text class="nodeB" x="150" y="884">Ask for dashboard in a</text>
-  <text class="nodeB" x="150" y="909">specific time window.</text>
-  <text class="nodeB" x="150" y="934">Example: last 30 days.</text>
+  <rect x="110" y="740" width="320" height="180" rx="20" fill="#fff6fa" stroke="#b10f4b" stroke-width="4"/>
+  <text class="nodeT" x="140" y="790">User</text>
+  <text class="nodeB" x="140" y="826">Asks for a dashboard for a</text>
+  <text class="nodeB" x="140" y="851">time window, e.g. last 30 days.</text>
+  <text class="nodeB" x="140" y="887">Filters and follow-ups later.</text>
 
-  <rect x="600" y="750" width="440" height="300" rx="20" fill="#f7f3ff" stroke="#5c3ccf" stroke-width="4"/>
-  <circle cx="642" cy="790" r="21" fill="#5c3ccf"/><text class="step" x="642" y="790">2</text>
-  <text class="nodeT" x="676" y="797">Copilot Studio agent</text>
-  <text class="nodeB" x="640" y="844">Understands intent and period.</text>
-  <text class="nodeB" x="640" y="869">Calls Dataverse list rows tool.</text>
-  <text class="nodeB" x="640" y="894">Applies dashboard skill logic.</text>
-  <text class="nodeB" x="640" y="919">Creates dashboard payload.</text>
+  <rect x="760" y="740" width="440" height="180" rx="20" fill="#f7f3ff" stroke="#5c3ccf" stroke-width="4"/>
+  <text class="nodeT" x="790" y="790">Copilot Studio agent</text>
+  <text class="nodeB" x="790" y="826">Understands intent and period.</text>
+  <text class="nodeB" x="790" y="851">Applies dashboard skill logic.</text>
+  <text class="nodeB" x="790" y="876">Builds the dashboard payload.</text>
 
-  <rect x="1160" y="740" width="390" height="190" rx="20" fill="#eef4ff" stroke="#1766ca" stroke-width="4"/>
-  <circle cx="1200" cy="780" r="21" fill="#1766ca"/><text class="step" x="1200" y="780">3</text>
-  <text class="nodeT" x="1234" y="787">Dataverse read tool</text>
-  <text class="nodeB" x="1195" y="835">Query CopilotUpdates with</text>
-  <text class="nodeB" x="1195" y="860">the selected user scope.</text>
+  <rect x="1560" y="740" width="400" height="180" rx="20" fill="#eef4ff" stroke="#1766ca" stroke-width="4"/>
+  <text class="nodeT" x="1590" y="790">Dataverse read tool</text>
+  <text class="nodeB" x="1590" y="826">Queries CopilotUpdates for the</text>
+  <text class="nodeB" x="1590" y="851">selected period and scope.</text>
 
-  <rect x="1160" y="1005" width="390" height="215" rx="20" fill="#f0fff6" stroke="#1b8c44" stroke-width="4"/>
-  <circle cx="1200" cy="1045" r="21" fill="#1b8c44"/><text class="step" x="1200" y="1045">5</text>
-  <text class="nodeT" x="1234" y="1052">MCP render_dashboard</text>
-  <text class="nodeB" x="1195" y="1100">Validates KPIs, rows,</text>
-  <text class="nodeB" x="1195" y="1125">charts, filters, fallback,</text>
-  <text class="nodeB" x="1195" y="1150">and ui:// resource URI.</text>
+  <rect x="110" y="1090" width="320" height="180" rx="20" fill="#f6fffb" stroke="#1b8c44" stroke-width="4"/>
+  <text class="nodeT" x="140" y="1140">Copilot host</text>
+  <text class="nodeB" x="140" y="1176">The Copilot app UI. Loads the</text>
+  <text class="nodeB" x="140" y="1201">dashboard.html widget in a</text>
+  <text class="nodeB" x="140" y="1226">sandbox, or shows the fallback.</text>
 
-  <rect x="1730" y="790" width="520" height="350" rx="20" fill="#f6fffb" stroke="#1b8c44" stroke-width="4"/>
-  <circle cx="1770" cy="830" r="21" fill="#1b8c44"/><text class="step" x="1770" y="830">6</text>
-  <text class="nodeT" x="1804" y="837">Copilot host + dashboard widget</text>
-  <text class="nodeB" x="1765" y="885">Receives structuredContent.</text>
-  <text class="nodeB" x="1765" y="910">Requests the ui:// resource.</text>
-  <text class="nodeB" x="1765" y="935">Loads dashboard.html in sandbox.</text>
-  <text class="nodeB" x="1765" y="960">Renders interactive dashboard.</text>
-  <text class="nodeB" x="1765" y="985">Falls back to Markdown if needed.</text>
+  <rect x="760" y="1090" width="440" height="180" rx="20" fill="#f0fff6" stroke="#1b8c44" stroke-width="4"/>
+  <text class="nodeT" x="790" y="1140">MCP render_dashboard</text>
+  <text class="nodeB" x="790" y="1176">Validates KPIs, rows, charts and</text>
+  <text class="nodeB" x="790" y="1201">filters. Returns structuredContent</text>
+  <text class="nodeB" x="790" y="1226">and the ui:// resource.</text>
 
-  <rect x="540" y="1088" width="450" height="145" rx="18" fill="#fffaf0" stroke="#c68d16" stroke-width="3" stroke-dasharray="10 8"/>
-  <text class="nodeT" x="572" y="1132">4. Dashboard skill behavior</text>
-  <text class="nodeB" x="572" y="1161">Defines filter rules, KPI math,</text>
-  <text class="nodeB" x="572" y="1186">chart shape, and row selection logic.</text>
-  <path d="M760 1088 V1044" fill="none" stroke="#c68d16" stroke-width="4" stroke-dasharray="7 6"/>
+  <rect x="1560" y="1090" width="400" height="180" rx="18" fill="#fffaf0" stroke="#c68d16" stroke-width="3" stroke-dasharray="10 8"/>
+  <text class="nodeT" x="1590" y="1140">Dashboard skill</text>
+  <text class="nodeB" x="1590" y="1176">Guides the agent: filter rules,</text>
+  <text class="nodeB" x="1590" y="1201">KPI math, chart shape, row choice.</text>
 
-  <path d="M460 860 H580" fill="none" stroke="#b10f4b" stroke-width="5" marker-end="url(#arrReq)"/>
-  <text class="lbl" x="472" y="838" fill="#b10f4b">1 request</text>
+  <path d="M430 800 H752" fill="none" stroke="#b10f4b" stroke-width="4" marker-end="url(#arrReq)"/>
+  <text class="lbl" x="591" y="786" text-anchor="middle" fill="#b10f4b">1 request</text>
 
-  <path d="M1040 805 H1140" fill="none" stroke="#b10f4b" stroke-width="5" marker-end="url(#arrReq)"/>
-  <text class="lbl" x="1018" y="778" fill="#b10f4b">2 query Dataverse</text>
+  <path d="M1200 800 H1552" fill="none" stroke="#b10f4b" stroke-width="4" marker-end="url(#arrReq)"/>
+  <text class="lbl" x="1376" y="786" text-anchor="middle" fill="#b10f4b">2 query Dataverse</text>
 
-  <path d="M1160 905 C1100 960 1070 960 1040 920" fill="none" stroke="#1e5cc8" stroke-width="5" marker-end="url(#arrResp)"/>
-  <text class="lbl" x="1016" y="980" fill="#1e5cc8">3 rows returned</text>
+  <path d="M1552 870 H1208" fill="none" stroke="#1e5cc8" stroke-width="4" marker-end="url(#arrResp)"/>
+  <text class="lbl" x="1380" y="910" text-anchor="middle" fill="#1e5cc8">3 rows returned</text>
 
-  <path d="M1040 940 C1090 1000 1110 1060 1140 1090" fill="none" stroke="#b10f4b" stroke-width="5" marker-end="url(#arrReq)"/>
-  <text class="lbl" x="986" y="1062" fill="#b10f4b">4 call render_dashboard</text>
+  <path d="M860 920 V1082" fill="none" stroke="#b10f4b" stroke-width="4" marker-end="url(#arrReq)"/>
+  <text class="lbl" x="846" y="1010" text-anchor="end" fill="#b10f4b">4 call render_dashboard</text>
 
-  <path d="M1550 1090 C1630 1090 1670 1010 1710 950" fill="none" stroke="#1e5cc8" stroke-width="5" marker-end="url(#arrResp)"/>
-  <text class="lbl" x="1490" y="1138" fill="#1e5cc8">5 structuredContent + ui:// + fallback</text>
+  <path d="M1100 1082 V928" fill="none" stroke="#1e5cc8" stroke-width="4" marker-end="url(#arrResp)"/>
+  <text class="lbl" x="1114" y="1000" fill="#1e5cc8">5 structuredContent</text>
+  <text class="lbl" x="1114" y="1030" fill="#1e5cc8">+ ui:// + fallback</text>
 
-  <path d="M1730 910 C1665 920 1615 960 1550 1005" fill="none" stroke="#b10f4b" stroke-width="4" marker-end="url(#arrReq)"/>
-  <text class="lbl" x="1518" y="942" fill="#b10f4b">6 load UI resource</text>
+  <path d="M430 1150 H752" fill="none" stroke="#b10f4b" stroke-width="4" marker-end="url(#arrReq)"/>
+  <text class="lbl" x="591" y="1136" text-anchor="middle" fill="#b10f4b">6 load UI resource</text>
 
-  <path d="M1550 1180 C1650 1220 1700 1170 1740 1110" fill="none" stroke="#1e5cc8" stroke-width="4" marker-end="url(#arrResp)"/>
-  <text class="lbl" x="1512" y="1236" fill="#1e5cc8">7 dashboard.html resource</text>
+  <path d="M752 1220 H438" fill="none" stroke="#1e5cc8" stroke-width="4" marker-end="url(#arrResp)"/>
+  <text class="lbl" x="591" y="1256" text-anchor="middle" fill="#1e5cc8">7 dashboard.html</text>
 
-  <path d="M1730 845 C1410 660 800 655 460 805" fill="none" stroke="#1b8c44" stroke-width="6" marker-end="url(#arrUi)"/>
-  <text class="lbl" x="840" y="646" fill="#1b8c44">8 rendered dashboard / fallback back to user</text>
-
-  <path d="M300 1010 V1058 H600" fill="none" stroke="#b10f4b" stroke-width="4" marker-end="url(#arrReq)"/>
-  <text class="lbl" x="102" y="1050" fill="#b10f4b">9 filter, inspect, ask follow-up</text>
+  <path d="M270 1082 V928" fill="none" stroke="#1b8c44" stroke-width="5" marker-end="url(#arrUi)"/>
+  <text class="lbl" x="286" y="1000" fill="#1b8c44">8 rendered dashboard</text>
+  <text class="lbl" x="286" y="1030" fill="#1b8c44">shown to the user</text>
 
   <rect x="60" y="1325" width="2280" height="54" rx="14" fill="#172554"/>
   <text class="foot" x="88" y="1360">
     Dataverse is the serving store; the skill defines behavior; MCP returns UI contract + payload; Copilot host renders the final dashboard experience.
   </text>
 </svg>
+
+
