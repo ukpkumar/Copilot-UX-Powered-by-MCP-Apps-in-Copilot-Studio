@@ -109,7 +109,7 @@ The runtime sequence is:
     <img src="./assets/screenshots/copilot-ux-mcp-runtime-flow.png" alt="Copilot UX architecture showing complete request and response flows across Dataverse, Copilot Studio, the dashboard skill, MCP Apps, the Copilot host, and the user" width="1200">
   </a>
 </p>
-<p align="center"><sub>Numbered request and response paths show how Dataverse data returns to the agent, how MCP returns structured content and the UI resource, and how the Copilot host renders the final experience.</sub></p>
+<p align="center"><sub>Numbered paths show Message Center + Roadmap ingestion into Dataverse, Dataverse responses back to the agent, MCP structured-content + UI resource returns, and final dashboard rendering in Copilot.</sub></p>
 
 > [!TIP]
 > Select the diagram to open the 2400 × 1500 scalable SVG source. You can download either the SVG for lossless reuse or the high-resolution PNG for presentations and articles.
